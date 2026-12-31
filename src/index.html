@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: blob:; style-src 'self'; script-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<title>ARJO Diagram</title><link rel="icon" href="../assets/icon-64.png"><link rel="stylesheet" href="styles.css"></head>
+<body>
+<header class="topbar"><button id="menuBtn" class="icon-btn" aria-label="Open menu" aria-expanded="false" title="Menu">☰</button>
+<img class="brand-icon" src="../assets/icon-64.png" alt="">
+<div class="brand-text"><h1>ARJO Diagram</h1><p>Offline flowcharts with validation, SVG export, and Mermaid text</p></div></header>
+<div id="backdrop" class="backdrop" hidden></div>
+<aside id="drawer" class="drawer" aria-label="Menu">
+<div class="drawer-head"><img class="brand-icon" src="../assets/icon-64.png" alt=""><strong>ARJO Diagram</strong>
+<button id="drawerClose" class="icon-btn" aria-label="Close menu">✕</button></div>
+<nav class="drawer-nav"><button data-view="main" class="nav-item is-active">Diagram</button><button data-view="guide" class="nav-item">Guide</button></nav>
+<div class="arj-menu-foot"><nav class="arj-links" aria-label="A.R.J links"><a href="https://github.com/ARJ-CODEX" target="_blank" rel="noopener noreferrer" aria-label="A.R.J on GitHub" title="GitHub"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg></a><a href="https://arj-apps.pages.dev" target="_blank" rel="noopener noreferrer" aria-label="A.R.J apps" title="A.R.J apps"><img src="../assets/arj-home.webp" alt=""></a><a href="https://arj-donate.pages.dev" target="_blank" rel="noopener noreferrer" aria-label="Support A.R.J" title="Support A.R.J"><img src="../assets/arj-donate.webp" alt=""></a></nav><p class="arj-copy">© A.R.J</p></div></aside>
+<main id="main">
+<section id="view-main" class="view is-active" aria-label="Diagram">
+
+<div class="toolbar"><span class="muted">Add step:</span>
+<button class="btn" data-add="start">Start</button><button class="btn btn-ghost" data-add="process">Process</button>
+<button class="btn btn-ghost" data-add="decision">Decision</button><button class="btn btn-ghost" data-add="input">Input</button>
+<button class="btn btn-ghost" data-add="end">End</button>
+<button id="undoBtn" class="btn btn-ghost">Undo</button>
+<label class="grow">Search<input id="search" type="search" placeholder="Find a step…"></label></div>
+<div id="validBanner" class="banner ok" role="status"></div>
+<div class="panel"><h3>Flowchart</h3><div class="toolbar"><button id="fitBtn" class="btn btn-ghost mini">Fit all</button><button id="zoomOutBtn" class="btn btn-ghost mini" aria-label="Zoom out">−</button><span id="zoomLevel" class="muted" role="status"></span><button id="zoomInBtn" class="btn btn-ghost mini" aria-label="Zoom in">+</button><button id="zoom100Btn" class="btn btn-ghost mini">100%</button><span class="muted small">Drag or scroll to pan; Fit shows every step.</span></div><div class="map-wrap" id="chartWrap"></div></div>
+<div class="form-row"><div class="col-wide"><div class="panel"><h3>Steps</h3><div id="nodeList" class="card-list"></div></div></div>
+<div class="col-narrow"><div class="panel"><h3>Connect steps</h3>
+<label>From<select id="fromSel"></select></label>
+<label class="mt8">To<select id="toSel"></select></label>
+<label class="mt8">Label (optional, e.g. yes / no; max 80 characters)<input id="edgeLabel"></label>
+<div class="toolbar mt10"><button id="connectBtn" class="btn">Connect</button></div>
+<p id="connectMsg" class="muted" role="status"></p>
+<h3>Connections</h3><div id="edgeList"></div></div>
+<div class="panel"><h3>File</h3><div class="toolbar">
+<button id="exportJson" class="btn btn-ghost">Export JSON</button>
+<button id="importJson" class="btn btn-ghost">Import JSON…</button>
+<button id="exportSvg" class="btn btn-ghost">Export SVG</button>
+<button id="copyMermaid" class="btn btn-ghost">Copy Mermaid</button>
+<button id="newBtn" class="btn btn-ghost">New diagram</button></div>
+<span id="stats" class="muted" role="status"></span></div></div></div>
+
+</section>
+<section id="view-guide" class="view guide" aria-label="Guide"><h2>Guide</h2><p>Add steps with the shape buttons, rename them in the list, and connect them with the From/To controls. Decision paths can carry labels such as yes and no.</p><p>The banner checks your flowchart as you work: missing Start or End, decisions with fewer than two paths, steps that lead nowhere, and unreachable steps are called out. Loops are reported but allowed, for retry paths.</p><p>Everything autosaves on this device and Undo (or Ctrl+Z) steps back. Export JSON to move a diagram, SVG for documents, or copy Mermaid text for notes and wikis. Imports are validated and capped (1000 steps, 3000 connections, step labels up to 160 characters, connection labels up to 80); an over-long label, an unknown step shape, a connection kind, or a connection to a missing, duplicate, or same step is refused with a message, never silently shortened, dropped, or converted (a step with no shape imports as Process), and a bad file never touches your current diagram. Loops draw with the decision above its branches. The flowchart view fits every step by default; use Fit all, zoom, drag or scroll to pan across large diagrams.</p></section>
+</main>
+<footer class="arj-footer"><nav class="arj-links" aria-label="A.R.J links"><a href="https://github.com/ARJ-CODEX" target="_blank" rel="noopener noreferrer" aria-label="A.R.J on GitHub" title="GitHub"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg></a><a href="https://arj-apps.pages.dev" target="_blank" rel="noopener noreferrer" aria-label="A.R.J apps" title="A.R.J apps"><img src="../assets/arj-home.webp" alt=""></a><a href="https://arj-donate.pages.dev" target="_blank" rel="noopener noreferrer" aria-label="Support A.R.J" title="Support A.R.J"><img src="../assets/arj-donate.webp" alt=""></a></nav><p class="arj-copy">© A.R.J</p></footer>
+<script src="core.js"></script><script src="renderer.js"></script>
+</body></html>
